@@ -14,7 +14,7 @@ data/           content — edit these, not the HTML
   site.json         name, titles, contact, the two opening sentences
   publications.json the publication list
   updates.json      the updates feed
-  metrics.json      citation figures (written by the weekly job)
+  metrics.json      citation figures (updated by hand; see below)
 src/
   layout.html       page shell, meta tags, nav, footer
   pages/*.html      one per page; the first three HTML comments set the
@@ -23,7 +23,6 @@ src/
 assets/img/     portrait, WebP and JPEG, several sizes
 scripts/
   build.py           renders data + templates into docs/
-  refresh_metrics.py fetches citation figures from OpenAlex
 docs/           the built site — committed, because Pages serves it
 ```
 
@@ -35,8 +34,7 @@ python3 scripts/build.py --serve   # build and serve on http://localhost:8000
 ```
 
 Commit `docs/` along with your source change. Pages publishes from
-`main` → `/docs`, so a push goes live on its own; no Actions run is needed for
-a content change.
+`main` → `/docs`, so a push goes live on its own.
 
 The build fails if a template still contains an unresolved `{{TOKEN}}`, so a
 mistyped placeholder cannot reach the published site.
@@ -59,46 +57,28 @@ accepted or published before it was. Never state a grant total.
 
 ## Citation figures
 
-`data/metrics.json` is refreshed by `.github/workflows/weekly-metrics.yml`,
-scheduled for Mondays.
+`data/metrics.json` holds the three figures printed at the top of the
+Publications page. They are **updated by hand** and are not fetched
+automatically.
 
-**This schedule is not running at the time of writing.** The site is
-unaffected, because publishing does not depend on Actions, but the figures will
-not advance until the schedule runs again or they are refreshed by hand (see
-below). While that is the case, do not describe the figures on the site as
-automatically updated.
+The figures come from **Google Scholar**. The page always prints the source and
+the date next to them, so a reader can see how current they are.
 
-The figures come from **OpenAlex**, not Google Scholar. Scholar has no API, its
-robots.txt disallows the paging parameter a full fetch needs, and requests from
-CI runners are blocked. OpenAlex is free and keyless, and for this author
-reports the same h-index and i10-index, with citations roughly seven per cent
-lower because Scholar merges versions of a work and indexes sources OpenAlex
-does not. The site therefore always prints the source and the date beside the
-numbers.
+To update them, open the Google Scholar profile, read the **All** column of the
+"Cited by" panel, and edit `data/metrics.json`:
 
-The OpenAlex author ID is pinned in `refresh_metrics.py` rather than resolved
-from the ORCID at run time: OpenAlex merges author records algorithmically, and
-a bad merge upstream would otherwise swap in someone else's figures silently.
-
-`refresh_metrics.py` refuses to write when the fetch fails, when a figure is
-zero or missing, or when citations fall more than ten per cent below the stored
-value. In those cases it exits non-zero, the run fails, GitHub emails the
-repository owner, and the site keeps showing the last good figures. It never
-shows a zero or a blank.
-
-If the weekly job cannot run, the site is unaffected; the figures simply stop
-advancing. To refresh by hand:
-
-```bash
-python3 scripts/refresh_metrics.py && python3 scripts/build.py
+```json
+{ "citations": 392, "h_index": 9, "i10_index": 9,
+  "source": "Google Scholar", "last_updated": "2026-11-29" }
 ```
 
-## Scheduled runs stop after 60 days of silence
+Set `last_updated` to the date the figures were read, run the build, and commit
+both files.
 
-GitHub disables scheduled workflows in a public repository after 60 days with
-no repository activity. Any content commit resets that. If the site goes
-untouched for two months, check **Actions → Weekly metrics refresh** and
-re-enable it.
+These figures are not refreshed automatically. Nothing in this repository
+updates them.
+
+Never leave a zero or a blank here: the panel prints whatever is in the file.
 
 ## Custom domain
 

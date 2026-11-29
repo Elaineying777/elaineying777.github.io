@@ -56,8 +56,8 @@ def short_date(iso: str) -> str:
 # ── generated blocks ────────────────────────────────────────────────
 
 def render_metrics(m: dict) -> str:
-    """The metrics panel. Always labelled with source and date: the figures
-    come from OpenAlex, not Google Scholar, and the two differ."""
+    """The metrics panel. Always labelled with source and date, so a reader can
+    see where the figures came from and how current they are."""
     return f"""<div class="metrics">
     <div class="m"><b>{m['citations']:,}</b><span>Citations</span></div>
     <div class="m"><b>{m['h_index']}</b><span>h-index</span></div>
