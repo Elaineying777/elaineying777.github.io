@@ -1,0 +1,150 @@
+{
+  "groups": [
+    {
+      "label": "Under review",
+      "items": [
+        {
+          "year": "2026",
+          "title": "OccluSpan: Occlusion-aware point-cloud completion and prior-guided component segmentation for long-span bridges",
+          "authors": "Ying, C. &amp; El-Hamalawi, A.",
+          "venue": "Remote Sensing",
+          "tags": [
+            "First author",
+            "Under review"
+          ],
+          "doi": null
+        }
+      ]
+    },
+    {
+      "label": "As first author",
+      "items": [
+        {
+          "year": "2025",
+          "title": "Digital reconstruction and geometrical model updating of large-scale bridge structures: a case study of Baijusi bridge",
+          "authors": "Ying, C., El-Hamalawi, A., Chen, S. &amp; Han, D.",
+          "venue": "Proceedings of the Institution of Civil Engineers — Smart Infrastructure and Construction 178(3), 167–177",
+          "tags": [],
+          "doi": "10.1680/jsmic.24.00012"
+        },
+        {
+          "year": "2024",
+          "title": "Developing a construction digital twin for bridges: a case study of construction control of long-span rigid skeleton arch bridge",
+          "authors": "Ying, C. et al.",
+          "venue": "Handbook of Digital Twins, 1st edn. CRC Press, pp. 687–704",
+          "tags": [
+            "Book chapter"
+          ],
+          "doi": "10.1201/9781003425724-47"
+        },
+        {
+          "year": "2023",
+          "title": "A novel hybrid approach for alignment modelling of virtual trial assembly of steel box girder bridge",
+          "authors": "Ying, C., Chen, L., El-Hamalawi, A., Hu, K., Tao, D. &amp; Han, D.",
+          "venue": "30th International Workshop on Intelligent Computing in Engineering (EG-ICE), University College London",
+          "tags": [
+            "Conference"
+          ],
+          "doi": null
+        },
+        {
+          "year": "2019",
+          "title": "Applying BIM and 3D laser scanning technology on virtual pre-assembly for complex steel structure in construction",
+          "authors": "Ying, C., Zhou, Y., Han, D., Qin, G., Hu, K., Guo, J. &amp; Guo, T.",
+          "venue": "IOP Conference Series: Earth and Environmental Science 371(2), 022036",
+          "tags": [
+            "Conference"
+          ],
+          "doi": "10.1088/1755-1315/371/2/022036"
+        }
+      ]
+    },
+    {
+      "label": "Selected co-authored",
+      "items": [
+        {
+          "year": "2026",
+          "title": "An auditable gridded wind–DEM-to-FE workflow with source time, spatial contract, texture axis, and solver balance gates: a transmission tower case study",
+          "authors": "Chen, J., Ying, C., Chen, Y., Zhu, H. &amp; Han, D.",
+          "venue": "Applied Sciences 16(19), 9420",
+          "tags": [],
+          "doi": "10.3390/app16199420"
+        },
+        {
+          "year": "2026",
+          "title": "Integrated multi-mode image-based corrosion assessment and probabilistic reliability framework for steel tower structures under uncertainty",
+          "authors": "Zhu, H., Ying, C., Chen, Y., Chen, J. &amp; Han, D.",
+          "venue": "Buildings 16(11), 2250",
+          "tags": [],
+          "doi": "10.3390/buildings16112250"
+        },
+        {
+          "year": "2026",
+          "title": "Norm-driven generative BIM design: semantic parsing and automated layout for small-scale power infrastructure",
+          "authors": "Chen, Y., Ying, C., Zhu, H., Chen, J. &amp; Han, D.",
+          "venue": "Applied Sciences 16(8), 3804",
+          "tags": [],
+          "doi": "10.3390/app16083804"
+        },
+        {
+          "year": "2024",
+          "title": "YOLOv8s-SNC: an improved safety-helmet-wearing detection algorithm based on YOLOv8",
+          "authors": "Han, D., Ying, C., Tian, Z., Dong, Y., Chen, L., Wu, X. &amp; Jiang, Z.",
+          "venue": "Buildings 14(12), 3883",
+          "tags": [],
+          "doi": "10.3390/buildings14123883"
+        },
+        {
+          "year": "2024",
+          "title": "Automatic design and monitoring of mass concrete based on information technology",
+          "authors": "Han, D., Ying, C., Qi, Y., Liu, Q., Wu, R. &amp; Xia, C.",
+          "venue": "Buildings 14(10), 3248",
+          "tags": [],
+          "doi": "10.3390/buildings14103248"
+        },
+        {
+          "year": "2023",
+          "title": "A comprehensive review and analysis of nanosensors for structural health monitoring in bridge maintenance: innovations, challenges, and future perspectives",
+          "authors": "Han, D., Hosamo, H., Ying, C. &amp; Nie, R.",
+          "venue": "Applied Sciences 13(20), 11149",
+          "tags": [
+            "Most cited"
+          ],
+          "doi": "10.3390/app132011149"
+        },
+        {
+          "year": "2023",
+          "title": "Semi-automated generation of geometric digital twin for bridge based on terrestrial laser scanning data",
+          "authors": "Hu, K., Han, D., Qin, G., Zhou, Y., Chen, L., Ying, C., Guo, T. &amp; Liu, Y.",
+          "venue": "Advances in Civil Engineering 2023, 6192001",
+          "tags": [],
+          "doi": "10.1155/2023/6192001"
+        },
+        {
+          "year": "2022",
+          "title": "Mechanical state inversion method for structural performance evaluation of existing suspension bridges using 3D laser scanning",
+          "authors": "Zhou, Y., Xiang, Z., Zhang, X., Wang, Y., Han, D. &amp; Ying, C.",
+          "venue": "Computer-Aided Civil and Infrastructure Engineering 37(5), 650–665",
+          "tags": [],
+          "doi": "10.1111/mice.12765"
+        },
+        {
+          "year": "2021",
+          "title": "Automated reconstruction of parametric BIM for bridge based on terrestrial laser scanning data",
+          "authors": "Qin, G., Zhou, Y., Hu, K., Han, D. &amp; Ying, C.",
+          "venue": "Advances in Civil Engineering 2021, 8899323",
+          "tags": [],
+          "doi": "10.1155/2021/8899323"
+        },
+        {
+          "year": "2021",
+          "title": "Accurate virtual trial assembly method of prefabricated steel components using terrestrial laser scanning",
+          "authors": "Zhou, Y., Han, D., Hu, K., Qin, G., Xiang, Z., Ying, C., Zhao, L. &amp; Hu, X.",
+          "venue": "Advances in Civil Engineering 2021, 9916859",
+          "tags": [],
+          "doi": "10.1155/2021/9916859"
+        }
+      ]
+    }
+  ]
+}

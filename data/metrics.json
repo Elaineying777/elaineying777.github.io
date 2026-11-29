@@ -1,0 +1,10 @@
+{
+  "citations": 365,
+  "h_index": 9,
+  "i10_index": 9,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/A5101523443",
+  "last_updated": "2026-11-29",
+  "last_checked": "2026-11-29",
+  "_note": "Written by scripts/refresh_metrics.py. Only overwritten when the fetch passes all three guards (see that script). Never hand-edit unless the author ID changes."
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chunliying.com/sitemap.xml
