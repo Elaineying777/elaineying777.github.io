@@ -28,7 +28,6 @@ PAGES = {
     "research": "research",
     "costwright": "costwright",
     "demo": "demo",
-    "grants": "grants",
     "publications": "publications",
     "about": "about",
 }
@@ -66,26 +65,6 @@ def render_metrics(m: dict) -> str:
     <div class="m"><b>{m['i10_index']}</b><span>i10-index</span></div>
     <div class="msrc">source <a class="lnk" href="{m['source_url']}">{m['source']}</a><br>updated {short_date(m['last_updated'])}</div>
   </div>"""
-
-
-def render_grants(g: dict) -> str:
-    """Funding applications. Status wording is fixed by the data file; this
-    function never infers an outcome and never prints an amount."""
-    out = ['<div class="gcards">']
-    for it in g["current"]:
-        cls = "sent" if it["status"] == "submitted" else "prep"
-        out.append(
-            f'<div class="gcard">'
-            f'<div class="greg">{it["region"]}</div>'
-            f'<h3>{it["name"]}</h3>'
-            f'<p class="gfun">{it["funder"]} · {it["round"]}</p>'
-            f'<p class="gdesc">{it["desc"]}</p>'
-            f'<div><span class="gstatus {cls}">{it["status_label"]}</span></div>'
-            f'<div class="gfoot">{it["date"]}</div>'
-            f'</div>'
-        )
-    out.append("</div>")
-    return "\n  ".join(out)
 
 
 def render_credentials(c: dict) -> str:
@@ -163,7 +142,6 @@ def build() -> int:
     metrics = load("metrics")
     pubs = load("publications")
     upd = load("updates")
-    grants = load("grants")
     creds = load("credentials")
 
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
@@ -197,7 +175,6 @@ def build() -> int:
         "{{BUILD_DATE}}": build_date,
         "{{METRICS}}": render_metrics(metrics),
         "{{PUBLICATIONS}}": render_publications(pubs),
-        "{{GRANTS}}": render_grants(grants),
         "{{CREDENTIALS}}": render_credentials(creds),
         "{{JSONLD}}": render_jsonld(site, metrics),
     }
