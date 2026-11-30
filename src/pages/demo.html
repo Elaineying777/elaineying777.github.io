@@ -1,0 +1,132 @@
+<!--TITLE: Demo — Dr Chunli Ying-->
+<!--DESC: An interactive demonstration of how far a building cost estimate moves when the floor area behind it comes from a different source. Move the inputs and watch the answer change.-->
+<!--CANON: /demo/-->
+<header class="phead"><div class="wrap">
+  <div class="snum">Demo</div>
+  <h1>Move the source, watch the answer move</h1>
+</div></header>
+
+<section><div class="wrap">
+  <p class="sintro">A cost estimate is only ever as good as the quantity underneath it. Two people can price the same house, follow the same rules, use the same rate, and still disagree, because they started from a floor area that came from a different place. This is that gap, made moveable.</p>
+
+  <div class="demo">
+    <h3>Rebuild cost for one house</h3>
+    <p class="dsub">Two floor areas for the same building. One is read off an energy certificate; the other is a mapped footprint multiplied by the number of storeys. Everything downstream is identical.</p>
+
+    <div class="dgrid">
+      <div>
+        <div class="dctl">
+          <label for="fp">Mapped footprint <b><span id="fpv">62</span> m²</b></label>
+          <input type="range" id="fp" min="35" max="130" step="1" value="62">
+        </div>
+        <div class="dctl">
+          <label>Storeys <b><span id="stv">2</span></b></label>
+          <div class="dseg" id="st" role="group" aria-label="Number of storeys">
+            <button type="button" data-v="1">1</button>
+            <button type="button" data-v="2" aria-pressed="true">2</button>
+            <button type="button" data-v="3">3</button>
+          </div>
+        </div>
+        <div class="dctl">
+          <label for="ce">Certificate floor area <b><span id="cev">108</span> m²</b></label>
+          <input type="range" id="ce" min="50" max="260" step="1" value="108">
+        </div>
+        <div class="dctl">
+          <label for="rt">Rebuild rate <b>£<span id="rtv">1,750</span> / m²</b></label>
+          <input type="range" id="rt" min="900" max="3000" step="25" value="1750">
+        </div>
+        <div class="dctl">
+          <label>Price level <b><span id="ixv">Today</span></b></label>
+          <div class="dseg" id="ix" role="group" aria-label="Price level">
+            <button type="button" data-v="1">Base year</button>
+            <button type="button" data-v="1.12">+12%</button>
+            <button type="button" data-v="1.26" aria-pressed="true">Today</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dout">
+        <div class="drowo"><span>Area, footprint × storeys</span><b id="oA">124 m²</b></div>
+        <div class="drowo"><span>Cost on that area</span><b id="oAC">£273,420</b></div>
+        <div class="drowo"><span>Area, energy certificate</span><b id="oB">108 m²</b></div>
+        <div class="drowo"><span>Cost on that area</span><b id="oBC">£238,140</b></div>
+        <div class="dgap">
+          <div class="drowo" style="border:0;padding-bottom:4px"><span>The two answers differ by</span></div>
+          <div class="drowo" style="border:0;padding-top:0">
+            <b class="big" id="oGap">£35,280</b>
+            <b class="big" id="oPct">12.9%</b>
+          </div>
+        </div>
+        <div class="dformula">
+          cost = area × rate × price level<br>
+          footprint × storeys = <span id="fA"></span><br>
+          certificate = <span id="fB"></span><br>
+          gap ÷ larger answer = <span id="fP"></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="dcap">The figures are illustrative and every one of them is yours to move. What is not illustrative is the shape: the gap scales with the disagreement about area, and no amount of care further down the calculation closes it.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="snum">Why it matters</div>
+  <h2>A number with no provenance is an assertion</h2>
+  <div class="plat">
+    <div>
+      <p>Insurers, valuers, lenders and cost consultants all work from floor area, and they do not all take it from the same place. A certificate records what an assessor measured on one visit. A map footprint times a storey count ignores the shape of the plan and the height of the rooms. Both are defensible. They are not the same.</p>
+      <p>My research treats that as the unit of analysis rather than a nuisance: name the source, carry it with the quantity, and report what changes when the source changes. The same discipline runs through Costwright, where every rate, index and conversion factor is tied to the published document it came from.</p>
+      <p style="margin-top:22px"><a class="lnk" href="/costwright/">How Costwright carries a source through to a cost plan</a></p>
+    </div>
+    <div class="platbox"><p class="flow">
+      Source document<br>
+      <span class="ar">↓</span> <span class="dim">named, dated, cited</span><br>
+      Quantity<br>
+      <span class="ar">↓</span> <span class="dim">measured to a rule</span><br>
+      Rate<br>
+      <span class="ar">↓</span> <span class="dim">published, indexed</span><br>
+      Cost<br>
+      <span class="ar">↓</span> <span class="dim">change the source, re-run</span><br>
+      A second cost, and the gap
+    </p></div>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  var fp=document.getElementById('fp'),ce=document.getElementById('ce'),rt=document.getElementById('rt');
+  var storeys=2, idx=1.26;
+  function money(n){return '£'+Math.round(n).toLocaleString('en-GB');}
+  function seg(id,cb){
+    var box=document.getElementById(id);
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      [].forEach.call(box.querySelectorAll('button'),function(x){x.removeAttribute('aria-pressed');});
+      b.setAttribute('aria-pressed','true'); cb(b.getAttribute('data-v'), b.textContent); draw();
+    });
+  }
+  seg('st',function(v,t){storeys=+v; document.getElementById('stv').textContent=t;});
+  seg('ix',function(v,t){idx=+v; document.getElementById('ixv').textContent=t;});
+  function draw(){
+    var f=+fp.value, c=+ce.value, r=+rt.value;
+    var a=f*storeys;
+    var ca=a*r*idx, cb=c*r*idx;
+    var gap=Math.abs(ca-cb), pct=gap/Math.max(ca,cb)*100;
+    document.getElementById('fpv').textContent=f;
+    document.getElementById('cev').textContent=c;
+    document.getElementById('rtv').textContent=r.toLocaleString('en-GB');
+    document.getElementById('oA').textContent=a+' m²';
+    document.getElementById('oB').textContent=c+' m²';
+    document.getElementById('oAC').textContent=money(ca);
+    document.getElementById('oBC').textContent=money(cb);
+    document.getElementById('oGap').textContent=money(gap);
+    document.getElementById('oPct').textContent=(isFinite(pct)?pct.toFixed(1):'0.0')+'%';
+    document.getElementById('fA').textContent=f+' × '+storeys+' = '+a+' m²';
+    document.getElementById('fB').textContent=c+' m²';
+    document.getElementById('fP').textContent=money(gap)+' ÷ '+money(Math.max(ca,cb))+' = '+(isFinite(pct)?pct.toFixed(1):'0.0')+'%';
+  }
+  [fp,ce,rt].forEach(function(el){el.addEventListener('input',draw);});
+  draw();
+})();
+</script>

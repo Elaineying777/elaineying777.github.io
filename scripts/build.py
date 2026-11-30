@@ -27,6 +27,8 @@ PAGES = {
     "index": "",
     "research": "research",
     "costwright": "costwright",
+    "demo": "demo",
+    "grants": "grants",
     "publications": "publications",
     "about": "about",
 }
@@ -66,6 +68,37 @@ def render_metrics(m: dict) -> str:
   </div>"""
 
 
+def render_grants(g: dict) -> str:
+    """Funding applications. Status wording is fixed by the data file; this
+    function never infers an outcome and never prints an amount."""
+    out = ['<div class="gcards">']
+    for it in g["current"]:
+        cls = "sent" if it["status"] == "submitted" else "prep"
+        out.append(
+            f'<div class="gcard">'
+            f'<div class="greg">{it["region"]}</div>'
+            f'<h3>{it["name"]}</h3>'
+            f'<p class="gfun">{it["funder"]} · {it["round"]}</p>'
+            f'<p class="gdesc">{it["desc"]}</p>'
+            f'<div><span class="gstatus {cls}">{it["status_label"]}</span></div>'
+            f'<div class="gfoot">{it["date"]}</div>'
+            f'</div>'
+        )
+    out.append("</div>")
+    return "\n  ".join(out)
+
+
+def render_credentials(c: dict) -> str:
+    out = ['<div class="creds">']
+    for grp in c["groups"]:
+        out.append(f'<div class="credgroup"><div class="label">{grp["label"]}</div><ul>')
+        for it in grp["items"]:
+            out.append(f'<li>{it["t"]}<em>{it["s"]}</em></li>')
+        out.append("</ul></div>")
+    out.append("</div>")
+    return "\n  ".join(out)
+
+
 def render_publications(pubs: dict) -> str:
     out = []
     for group in pubs["groups"]:
@@ -100,6 +133,7 @@ def render_jsonld(site: dict, metrics: dict) -> str:
         "@context": "https://schema.org",
         "@type": "Person",
         "name": site["name"],
+        "honorificPrefix": "Dr",
         "jobTitle": site["title"],
         "url": f"https://{site['domain']}/",
         "email": f"mailto:{site['email']}",
@@ -129,6 +163,8 @@ def build() -> int:
     metrics = load("metrics")
     pubs = load("publications")
     upd = load("updates")
+    grants = load("grants")
+    creds = load("credentials")
 
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     build_date = pretty_date(date.today().isoformat())
@@ -161,6 +197,8 @@ def build() -> int:
         "{{BUILD_DATE}}": build_date,
         "{{METRICS}}": render_metrics(metrics),
         "{{PUBLICATIONS}}": render_publications(pubs),
+        "{{GRANTS}}": render_grants(grants),
+        "{{CREDENTIALS}}": render_credentials(creds),
         "{{JSONLD}}": render_jsonld(site, metrics),
     }
 

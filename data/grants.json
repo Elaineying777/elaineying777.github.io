@@ -1,0 +1,45 @@
+{
+  "_note": "Funding applications. Status wording is fixed: Submitted means lodged with the funder; In preparation means being written. Never write awarded, successful or a money figure here. Source: the author's own application records.",
+  "current": [
+    {
+      "region": "United Kingdom",
+      "name": "Early Career Researcher Network Seed Fund",
+      "funder": "The British Academy",
+      "round": "2026/27",
+      "status": "submitted",
+      "status_label": "Submitted",
+      "date": "Lodged 12 November 2026",
+      "desc": "How small construction firms in the East Midlands govern their use of artificial intelligence when they price buildings. My first application as principal investigator."
+    },
+    {
+      "region": "United Kingdom",
+      "name": "Flexible Fund — Research Acceleration Fund",
+      "funder": "Energy Demand Research Centre",
+      "round": "2027",
+      "status": "prep",
+      "status_label": "In preparation",
+      "date": "Closes 15 January 2027",
+      "desc": "Measurement that holds up when the source of the data changes: energy-certificate floor areas against mapped building footprints, and what that does to a retrofit cost estimate."
+    },
+    {
+      "region": "European Union",
+      "name": "Jean Monnet Module",
+      "funder": "Erasmus+",
+      "round": "2027",
+      "status": "prep",
+      "status_label": "In preparation",
+      "date": "Closes 3 February 2027",
+      "desc": "A taught module on European measurement and cost-classification standards for the built environment, and on how carbon and cost are reported against them."
+    },
+    {
+      "region": "United States",
+      "name": "Research Grants",
+      "funder": "Real Estate Research Institute",
+      "round": "2027",
+      "status": "prep",
+      "status_label": "In preparation",
+      "date": "Closes 29 January 2027",
+      "desc": "Reinstatement cost and insured value for existing property: where the floor area in a valuation comes from, and how far the answer moves when it comes from somewhere else."
+    }
+  ]
+}
