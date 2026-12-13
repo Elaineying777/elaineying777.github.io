@@ -1,0 +1,42 @@
+name: Check site
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC: catch external links that rot
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build is up to date, internal links work
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site
+        run: python3 scripts/build.py
+
+      - name: Fail if docs/ is out of date
+        run: |
+          if [ -n "$(git status --porcelain -- docs)" ]; then
+            echo "::error::docs/ does not match the sources. Run 'python3 scripts/build.py' and commit docs/."
+            git status --short -- docs
+            git diff --stat -- docs
+            exit 1
+          fi
+          echo "docs/ is up to date."
+
+      - name: Check internal links
+        run: python3 scripts/check_links.py
+
+  external-links:
+    name: External links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external links
+        run: python3 scripts/check_links.py --external

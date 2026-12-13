@@ -23,6 +23,7 @@ src/
 assets/img/     portrait, WebP and JPEG, several sizes
 scripts/
   build.py           renders data + templates into docs/
+  check_links.py     checks the links in docs/
 docs/           the built site — committed, because Pages serves it
 ```
 
@@ -38,6 +39,28 @@ Commit `docs/` along with your source change. Pages publishes from
 
 The build fails if a template still contains an unresolved `{{TOKEN}}`, so a
 mistyped placeholder cannot reach the published site.
+
+Each page's "Last updated" date (and its sitemap `lastmod`) changes only when
+that page's content changes, so rebuilding unchanged sources gives identical
+output.
+
+## Checks
+
+`.github/workflows/check-site.yml` runs on every push and pull request, and
+weekly:
+
+- rebuilds the site and fails if `docs/` differs from what was committed
+  (i.e. a source change was pushed without rebuilding);
+- fails on any broken internal link or `#anchor`;
+- fetches external links in a separate job. A 404 fails that job; sites that
+  block automated checks (403, 429) only show a warning.
+
+Run the same checks locally:
+
+```bash
+python3 scripts/check_links.py              # internal links
+python3 scripts/check_links.py --external   # also external links
+```
 
 ## Adding an update
 
