@@ -137,6 +137,24 @@ def meta_from(raw: str, key: str, default: str = "") -> str:
     return m.group(1).strip() if m else default
 
 
+DATE_RE = re.compile(r"Last updated (\d{1,2} [A-Z][a-z]+ \d{4})")
+
+
+def previous_dates(slug_paths: dict[str, Path]) -> dict[str, tuple[str, str]]:
+    """Read each page as it is in docs/ before the rebuild: {name: (html, date)}.
+
+    Used to keep a page's "Last updated" date when nothing else on it changed,
+    so a rebuild of unchanged content gives byte-identical output."""
+    prev = {}
+    for name, path in slug_paths.items():
+        if path.exists():
+            html = path.read_text(encoding="utf-8")
+            m = DATE_RE.search(html)
+            if m:
+                prev[name] = (html, m.group(1))
+    return prev
+
+
 def build() -> int:
     site = load("site")
     metrics = load("metrics")
@@ -146,6 +164,11 @@ def build() -> int:
 
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     build_date = pretty_date(date.today().isoformat())
+
+    dests = {name: (OUT / slug / "index.html" if slug else OUT / "index.html")
+             for name, slug in PAGES.items()}
+    prev = previous_dates(dests)
+    page_dates: dict[str, str] = {}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -172,7 +195,6 @@ def build() -> int:
         "{{ORCID_URL}}": site["orcid_url"],
         "{{SCHOLAR_URL}}": site["scholar_url"],
         "{{DMU_URL}}": site["dmu_url"],
-        "{{BUILD_DATE}}": build_date,
         "{{METRICS}}": render_metrics(metrics),
         "{{PUBLICATIONS}}": render_publications(pubs),
         "{{CREDENTIALS}}": render_credentials(creds),
@@ -201,12 +223,20 @@ def build() -> int:
             marker = f"{{{{A_{p.upper()}}}}}"
             page = page.replace(marker, ' aria-current="page"' if p == name else "")
 
-        leftover = re.findall(r"\{\{[A-Z_]+\}\}", page)
+        leftover = set(re.findall(r"\{\{[A-Z_]+\}\}", page)) - {"{{BUILD_DATE}}"}
         if leftover:
             print(f"  ! unresolved tokens in {name}: {sorted(set(leftover))}", file=sys.stderr)
             return 1
 
-        dest = OUT / slug / "index.html" if slug else OUT / "index.html"
+        # Keep the old date if the page is otherwise unchanged.
+        old = prev.get(name)
+        stamp = build_date
+        if old and page.replace("{{BUILD_DATE}}", old[1]) == old[0]:
+            stamp = old[1]
+        page = page.replace("{{BUILD_DATE}}", stamp)
+        page_dates[name] = datetime.strptime(stamp, "%d %B %Y").date().isoformat()
+
+        dest = dests[name]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
         written.append(str(dest.relative_to(OUT)))
@@ -226,11 +256,10 @@ def build() -> int:
         encoding="utf-8",
     )
 
-    today = date.today().isoformat()
     urls = "".join(
         f"<url><loc>https://{site['domain']}/{slug + '/' if slug else ''}</loc>"
-        f"<lastmod>{today}</lastmod></url>"
-        for slug in PAGES.values()
+        f"<lastmod>{page_dates[name]}</lastmod></url>"
+        for name, slug in PAGES.items()
     )
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>'
